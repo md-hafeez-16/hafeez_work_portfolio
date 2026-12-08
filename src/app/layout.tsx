@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Mahhmmed Hafeez Mulla - Backend Developer",
-  description: "Backend Developer specializing in Node.js, MongoDB, and Express. Building scalable solutions and optimizing performance for modern web applications.",
+  title: "Mahhmmed Hafeez Mulla · Software Developer",
+  description: "Backend developer specializing in Node.js, Express and MongoDB. Building scalable services and optimizing performance for modern web and mobile apps.",
 };
 
 export default function RootLayout({
@@ -15,8 +15,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-gray-900 text-white antialiased`}>
+    <html lang="en">
+      <body className={`${inter.variable} antialiased`}>
         {children}
       </body>
     </html>
