@@ -1256,7 +1256,7 @@ export default function PointBustPortfolio({
         </div>
         <div className="pb-mark" aria-hidden="true">HAFEEZ</div>
         <div className="pb-fbar">
-          <span>© {new Date().getFullYear()} Mahhmmed Hafeez Mulla · Design after Point Bust by Kedhareswer Naidu (MIT)</span>
+          <span>© {new Date().getFullYear()} Mahhmmed Hafeez Mulla</span>
           <a href="#top" onClick={goto(0)}>Back to top <b aria-hidden="true">↑</b></a>
         </div>
       </footer>
