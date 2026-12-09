@@ -40,9 +40,15 @@ const TYPED = "Ship the Sahaya booking API by Friday."
 
 /* ---- content ------------------------------------------------------------------------------------ */
 
-type Job = { title: string; company: string; place: string; period: string; items: { name?: string; text: string }[] }
+type Job = { title: string; company: string; place?: string; period: string; items: { name?: string; text: string }[] }
 
 const EXPERIENCE: Job[] = [
+  {
+    title: "Backend Developer",
+    company: "Tullu Technologies LLC",
+    period: "06/2026 – Present",
+    items: [{ text: "Current role. Building and maintaining backend services and APIs." }],
+  },
   {
     title: "Backend Developer",
     company: "Orbit Core Tech",
@@ -289,7 +295,7 @@ function cell(i: number): number {
 
 const SECTIONS = [
   { id: "work", label: "Work", note: "Selected backends, in one place" },
-  { id: "experience", label: "Experience", note: "Two years of production APIs" },
+  { id: "experience", label: "Experience", note: "Three years of production APIs" },
   { id: "projects", label: "Projects", note: "From home services to robots" },
 ] as const
 
@@ -1018,7 +1024,7 @@ export default function PointBustPortfolio({
                 <a key={x.id} className="pb-link pb-wide" data-sec={x.id} href={"#" + x.id} onClick={goto(ANCHORS[x.id])}>{x.label}</a>
               ))}
               <a className="pb-link pb-wide" href="#contact" onClick={toContact}>Contact</a>
-              <a className="pb-cta" href={mailto}>Hire me</a>
+              <a className="pb-cta" href={mailto}>Get in touch</a>
             </nav>
             <div id={menuId} ref={menuRef} className="pb-menu" role="dialog" aria-modal="false" aria-label="Menu" data-open={menu ? "" : undefined}>
               <ol>
@@ -1052,10 +1058,10 @@ export default function PointBustPortfolio({
           </header>
 
           <div ref={heroRef} className="pb-hero">
-            <h1 className="pb-sr">Mahhmmed Hafeez Mulla, Software Developer</h1>
+            <h1 className="pb-sr">Mahhmmed Hafeez Mulla, Backend Developer</h1>
             <div className="pb-badges">
-              <span className="pb-chip"><i />Open for work</span>
-              <span className="pb-meta">Software Developer · {PLACE}</span>
+              <span className="pb-chip"><i />Now at Tullu Technologies</span>
+              <span className="pb-meta">Backend Developer · {PLACE}</span>
             </div>
             <p className="pb-tag">
               Mahhmmed Hafeez Mulla
@@ -1132,24 +1138,26 @@ export default function PointBustPortfolio({
 
           <div ref={memRef} className="pb-pane pb-right" id="experience">
             <div className="pb-flow">
-              <div className="pb-pills"><span className="pb-chip"><i />2+ years</span><span className="pb-meta">Experience</span></div>
+              <div className="pb-pills"><span className="pb-chip"><i />3+ years</span><span className="pb-meta">Experience</span></div>
               <h2 className="pb-h2">
                 {name} keeps the backend steady.
                 <br />
                 <span>Nothing slips between releases.</span>
               </h2>
-              <p className="pb-p">A backend developer with two years of hands-on work building efficient, scalable services in Node.js, Express and MongoDB, from taxi booking and news feeds to e-commerce and telemedicine.</p>
+              <p className="pb-p">A backend developer with three years of hands-on work building efficient, scalable services in Node.js, Express and MongoDB, from taxi booking and news feeds to e-commerce and telemedicine.</p>
               <div className="pb-tags">
                 {["Node.js", "Express", "MongoDB", "Firebase", "REST APIs", "Azure"].map((t) => <span key={t}>{t}</span>)}
               </div>
               {EXPERIENCE.map((job, i) => (
                 <article className="pb-box pb-row" key={job.company} tabIndex={0}>
-                  <RowHead n={i + 1} title={job.company} meta={[job.title, job.place, job.period]} />
-                  <ul className="pb-list">
-                    {job.items.map((it) => (
-                      <li key={it.text}>{it.name && <b>{it.name}</b>}<span>{it.text}</span></li>
-                    ))}
-                  </ul>
+                  <RowHead n={i + 1} title={job.company} meta={[job.title, job.place, job.period].filter((m): m is string => !!m)} live={job.period.endsWith("Present")} />
+                  {job.items.length > 0 && (
+                    <ul className="pb-list">
+                      {job.items.map((it) => (
+                        <li key={it.text}>{it.name && <b>{it.name}</b>}<span>{it.text}</span></li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               ))}
               <div className="pb-box" id="skills">
@@ -1221,7 +1229,7 @@ export default function PointBustPortfolio({
       <footer className="pb-footer" id="contact">
         <div className="pb-fmain">
           <div className="pb-fcall">
-            <span className="pb-chip"><i />Open for work</span>
+            <span className="pb-chip"><i />Open to freelance &amp; collaborations</span>
             <h2 className="pb-h2">
               Have a backend to build?
               <br />
@@ -1246,6 +1254,7 @@ export default function PointBustPortfolio({
             </div>
           </nav>
         </div>
+        <div className="pb-mark" aria-hidden="true">HAFEEZ</div>
         <div className="pb-fbar">
           <span>© {new Date().getFullYear()} Mahhmmed Hafeez Mulla · Design after Point Bust by Kedhareswer Naidu (MIT)</span>
           <a href="#top" onClick={goto(0)}>Back to top <b aria-hidden="true">↑</b></a>
@@ -1511,7 +1520,14 @@ const CSS =
   ".pb-fcols div{display:flex;flex-direction:column;align-items:flex-start;gap:calc(10px * var(--pb-k));min-width:0}" +
   ".pb-fcols h3{font-size:calc(11px * var(--pb-k));font-weight:500;letter-spacing:.02em;color:var(--pb-mute);margin-bottom:calc(4px * var(--pb-k))}" +
   ".pb-fcols a{color:#f1f0f4;overflow-wrap:anywhere;transition:color .25s}" +
-  ".pb-fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:calc(64px * var(--pb-k));padding-top:calc(20px * var(--pb-k));border-top:1px solid var(--pb-line)}" +
+  /* Footer wordmark: the name as a dot matrix, echoing the point-cloud bust above it. */
+  ".pb-footer{container-type:inline-size}" +
+  ".pb-mark{margin-top:calc(56px * var(--pb-k));font-family:" + SANS + ";font-weight:800;font-size:26.4cqw;line-height:.78;letter-spacing:-.045em;text-align:center;user-select:none;color:transparent;" +
+  "-webkit-mask:radial-gradient(circle at 50% 50%,#000 46%,transparent 52%) 0 0/6px 6px;mask:radial-gradient(circle at 50% 50%,#000 46%,transparent 52%) 0 0/6px 6px;" +
+  "background:linear-gradient(100deg,var(--pb-lime) 0%,#c7aaf3 55%,rgba(199,170,243,.3) 100%);-webkit-background-clip:text;background-clip:text;opacity:.55;transition:opacity .6s}" +
+  ".pb-footer:hover .pb-mark{opacity:.9}" +
+  ".pb-root[data-size=s] .pb-mark{-webkit-mask-size:4px 4px;mask-size:4px 4px}" +
+  ".pb-fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:calc(28px * var(--pb-k));padding-top:calc(20px * var(--pb-k));border-top:1px solid var(--pb-line)}" +
   ".pb-fbar a{color:#e9e8ee}" +
   ".pb-fbar a b{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}" +
   ".pb-root[data-size=s] .pb-footer,.pb-root[data-size=m] .pb-footer{padding:48px 16px 72px}" +

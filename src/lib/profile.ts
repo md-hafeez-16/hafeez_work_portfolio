@@ -9,9 +9,10 @@ export const API_VIEWS = {
   profile: {
     name: "Mahhmmed Hafeez Mulla",
     role: "Backend Developer",
-    experience: "2+ years",
+    experience: "3+ years",
     based_in: "India",
-    open_to_work: true,
+    current: "Tullu Technologies LLC",
+    open_to_work: "freelance",
     building: "Sahaya 24x7",
   },
   stack: {
